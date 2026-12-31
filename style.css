@@ -199,3 +199,11 @@ button.dive-invader:hover:not(:disabled){transform:translate(-50%,-50%)}
 .album-bottom{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .album-bottom button{font-size:12px}
 @media(max-width:600px){.album-viewer{grid-template-columns:32px minmax(0,1fr) 32px;gap:4px}.album-arrow{font-size:28px;min-height:45px}.album-frame{height:clamp(220px,50vh,460px)}.album-meta{padding:10px 0}.album-thumbs{gap:4px}.album-header{padding-top:15px}}
+
+.skip-line{display:flex;justify-content:flex-end;margin-top:8px}
+.skip-line button{font:18px/1 system-ui;background:transparent;color:inherit;opacity:.48;padding:4px;width:32px;height:30px;border:0;cursor:pointer}
+.skip-line button:hover,.skip-line button:focus-visible{opacity:1;text-decoration:underline}
+.q1-slots button.slot{font:inherit;color:inherit;cursor:pointer}
+.q1-slots button.slot:disabled{cursor:default;opacity:.75}
+.q1-slots button.slot.gap,.q1-slots button.slot:enabled:hover{outline:2px dashed currentColor;outline-offset:-3px}
+.legend-pin.visited{border-color:#a63326}

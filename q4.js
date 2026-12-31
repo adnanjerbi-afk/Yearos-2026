@@ -83,13 +83,13 @@ function musicMarkup(f,p){
  const m=musicState(p),n=MUSIC_QUESTIONS.length,done=p.solved.includes(f.id);
  const header=`<div class="eyebrow">SPECIALE OPDRACHT / MUZIEK</div><h2>${esc(f.title)}</h2><p>${esc(f.body)}</p>`;
  const reward=done?`<div class="feedback good">✓ Muziekronde voltooid.</div>${f.revealPhotos?.length?photos(f.revealPhotos):''}${rewardCard(f.reward)}`:'';
- if(m.phase==='idle')return header+`<div class="music-console"><div class="music-vinyl" aria-hidden="true">♫</div><h3>Maak het tekstfragment af</h3><p>Acht nummers, geen timer. Zing mee of vul samen het ontbrekende stukje in. Je mag een nummer overslaan.</p><button class="primary" data-action="music-start">Start muziekronde →</button></div>${reward}`;
+ if(m.phase==='idle')return header+`<div class="music-console"><div class="music-vinyl" aria-hidden="true">♫</div><h3>Maak het tekstfragment af</h3><p>Acht nummers, geen timer. Zing mee of vul samen het ontbrekende stukje in.</p><button class="primary" data-action="music-start">Start muziekronde →</button></div>${reward}`;
  if(m.phase==='finished'){
   const score=musicCorrect(m);
   return header+`<div class="music-console"><div class="music-vinyl" aria-hidden="true">♫</div><h3>Encore!</h3><div class="music-score">${score} / ${n}</div><p>nummers goed afgemaakt.</p><button class="primary" data-action="music-start">Nog een ronde ↻</button></div><div class="music-results">${MUSIC_QUESTIONS.map((t,i)=>`<div><span class="${m.results[i]?.correct?'music-correct':'music-missed'}">${m.results[i]?.correct?'✓':'–'}</span><b>${m.results[i]?.correct?esc(t.title):'Nummer '+(i+1)+' — overgeslagen'}</b></div>`).join('')}</div>${reward}`;
  }
  const track=MUSIC_QUESTIONS[m.index],review=m.phase==='review',result=m.results[m.index];
- return header+`<div class="music-console"><div class="music-topline"><span>NUMMER ${m.index+1} / ${n}</span><span>${musicCorrect(m)} goed</span></div><div class="theory-progress music-progress"><i style="width:${(m.index+(review?1:0))/n*100}%"></i></div><div class="music-vinyl" aria-hidden="true">♫</div>${review&&result.correct?`<h3>${esc(track.title)}</h3><p class="music-artist">${esc(track.artist)}</p>`:''}<div class="music-lyric"><p>${esc(track.cue)}</p><b>${review?esc(track.answer):'…'}</b></div>${review?`<div class="feedback ${result.correct?'good':''}" role="status">${result.correct?'✓ Helemaal goed!':'Overgeslagen — dit was het antwoord.'}</div><button class="primary" data-action="music-next">${m.index+1===n?'Bekijk de uitslag':'Volgend nummer'} →</button>`:`<form id="music-form"><label for="music-answer">Maak de zin af:</label><div class="inputrow"><input id="music-answer" value="${attr(m.draft||'')}" placeholder="Typ de ontbrekende tekst…" autocomplete="off" required maxlength="180"><button class="primary" type="submit">Controleer</button></div></form>${message?`<p role="status" class="feedback">${esc(message)}</p>`:''}<button class="quiet" data-action="music-skip">Nummer overslaan →</button>`}</div>`;
+ return header+`<div class="music-console"><div class="music-topline"><span>NUMMER ${m.index+1} / ${n}</span><span>${musicCorrect(m)} goed</span></div><div class="theory-progress music-progress"><i style="width:${(m.index+(review?1:0))/n*100}%"></i></div><div class="music-vinyl" aria-hidden="true">♫</div>${review&&result.correct?`<h3>${esc(track.title)}</h3><p class="music-artist">${esc(track.artist)}</p>`:''}<div class="music-lyric"><p>${esc(track.cue)}</p><b>${review?esc(track.answer):'…'}</b></div>${review?`<div class="feedback ${result.correct?'good':''}" role="status">${result.correct?'✓ Helemaal goed!':'Overgeslagen — dit was het antwoord.'}</div><button class="primary" data-action="music-next">${m.index+1===n?'Bekijk de uitslag':'Volgend nummer'} →</button>`:`<form id="music-form"><label for="music-answer">Maak de zin af:</label><div class="inputrow"><input id="music-answer" value="${attr(m.draft||'')}" placeholder="Typ de ontbrekende tekst…" autocomplete="off" required maxlength="180"><button class="primary" type="submit">Controleer</button></div></form>${message?`<p role="status" class="feedback">${esc(message)}</p>`:''}`}</div>`;
 }
 function submitMusic(){
  if(!q4Active('muziek'))return;
@@ -110,7 +110,7 @@ function musicAction(action){
  if(!q4Active('muziek'))return;
  const p=progress('q4'),m=musicState(p);
  if(action==='music-start'){p.music={index:0,results:[],phase:'question',draft:''};message='';render();return;}
- if(action==='music-skip'){musicReview(false);return;}
+
  if(action==='music-next'&&m.phase==='review'){
   if(m.index+1>=MUSIC_QUESTIONS.length){m.phase='finished';finishFile(q.files.find(f=>f.id==='muziek'));}
   else{m.index++;m.phase='question';message='';render();}

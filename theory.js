@@ -46,10 +46,10 @@ function theoryTick(){
  if(time)time.textContent=Math.ceil(remaining)+' s';
  if(fill){fill.style.width=remaining/THEORY_SECONDS*100+'%';fill.classList.toggle('low',remaining<5);}
 }
-function answerTheory(selected){
+function answerTheory(selected,atClick){
  if(!theoryActive()||theory?.phase!=='question')return;
  if(!Number.isInteger(selected)||selected<-1||selected>3)return;
- const item=THEORY_QUESTIONS[theory.index],remaining=theoryRemaining();
+ const item=THEORY_QUESTIONS[theory.index],remaining=atClick??theoryRemaining();
  if(remaining<=0)selected=-1;
  const correct=selected===item.answer,points=correct?500+Math.round(500*remaining/THEORY_SECONDS):0;
  theoryStopTimer();
