@@ -6,9 +6,23 @@ const albumActive=()=>!q&&view==='album'&&allDossiersComplete();
 const albumUrl=src=>src.split('/').map(encodeURIComponent).join('/');
 const albumNameSort=new Intl.Collator('nl',{numeric:true,sensitivity:'base'});
 function makeAlbumItems(rows){
- return rows.filter(r=>r.folder==='finale')
-  .sort((a,b)=>albumNameSort.compare(a.name,b.name)||albumNameSort.compare(a.src,b.src))
-  .map(r=>({src:r.src,caption:r.name}));
+ // Alleen echte paden naar finale-foto's; geen verwijzingen naar archieven.
+ const seen=new Set(),items=[];
+ for(const row of rows){
+  if(typeof row?.src!=='string')continue;
+  const src=row.src;
+  const parts=src.split('/');
+  if(parts.length<4||parts[0]!=='assets'||parts[1]!=='photos'||
+     parts[2].toLowerCase()!=='finale'||
+     parts.some(part=>!part||part==='.'||part==='..'||part.startsWith('.')))continue;
+  const filename=parts.at(-1);
+  if(!/\.(?:jpe?g|png|webp|gif|avif|bmp|jfif)$/i.test(filename)||seen.has(src))continue;
+  seen.add(src);
+  // Bestandsnaam zonder extensie, inclusief eventuele nummering.
+  items.push({src,caption:filename.replace(/\.[^.]+$/,'')});
+ }
+ return items.sort((a,b)=>albumNameSort.compare(a.caption,b.caption)||
+                         albumNameSort.compare(a.src,b.src));
 }
 async function openAlbum(){
  if(!allDossiersComplete())return;
@@ -18,7 +32,7 @@ async function openAlbum(){
  album={phase:'loading',items:[],index:0,request};
  render();
  try{
-  const response=await fetch('./assets/photos/album-index.json',{cache:'no-store'});
+  const response=await fetch('./assets/photos/album-index.json?v=bf4e8e790de0',{cache:'no-store'});
   if(!response.ok)throw new Error('Fotoalbum niet beschikbaar');
   const rows=await response.json();
   if(!Array.isArray(rows))throw new Error('Ongeldige fotolijst');
