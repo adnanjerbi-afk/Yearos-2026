@@ -19,7 +19,7 @@ const QUARTERS = [
  ]
 },
 {
- id:'q2', number:'02', months:'APR — JUN', theme:'casino', icon:'♛', title:'Koningsdag Casino', label:'Het koninklijke casino', tagline:'ORANJE BOVEN // DE KONINKLIJKE PRIJZENKAST',
+ id:'q2', number:'02', months:'APR — JUN', theme:'casino', icon:'♛', title:'Koningsdag Casino', label:'Het koninklijke casino', tagline:'Oranje boven!',
  intro:'Welkom bij het Koningsdag Casino. Verdien tokens met de dossiers, zet ze in bij het rad en kies zelf je prijzen. Oranje boven!',
  main:{"type":"casino","title":"Het Rad van Oranje","description":"Verdeel je tokens over de bedragen op het rad. Elke token op het winnende bedrag betaalt dat bedrag uit. Kies zelf wat je met je winst koopt.","slots":[1000,20,100,30,50,20,30,20,50,250,20,30,20,100,30,50,20,30,20,50,20,30,20,100,30,50,20,30,20,50,250,20,30,20,100,30,50,20,30,20,50,20,30],"prizes":[{"id":"wii","name":"Nintendo Wii","price":150,"icon":"🎮","photo":"prijs-wii.jpg","message":"Veel plezier met Just Dancen dames!"},{"id":"fietsband","name":"Fietsband voor Natas","price":35,"icon":"🚲","photo":"prijs-fietsband.jpg"},{"id":"pokeball","name":"Pokéball","price":25,"icon":"◉","photo":"prijs-pokeball.jpg"},{"id":"biertje","name":"Biertje","price":10,"icon":"🍺","photo":"prijs-biertje.jpg"},{"id":"dikkiedik","name":"Dikkie Dik-knuffel","price":75,"icon":"🐈","photo":"prijs-dikkiedik.jpg"},{"id":"koning","name":"Koning Willem-Adlexander","price":1000,"icon":"♛","photo":"prijs-willemalexander.jpg","unique":true}],"boardNote":"Alle tokens, bedragen en prijzen zijn fictief. Verloren inzetten kosten alleen tokens. Meer tokens nodig? Vaar opnieuw met Tassie."},
  files:[
@@ -60,7 +60,7 @@ const QUARTERS = [
  ]
 },
 {
- id:'q4',number:'04',months:'OKT — DEC',theme:'arcade',icon:'▦',title:'INVADERS — Het verloren mozaïek',label:'Parijs arcade',tagline:'INSERT MEMORY // VERZAMEL HET JAAR',
+ id:'q4',number:'04',months:'OKT — DEC',theme:'arcade',icon:'▦',title:'Het verloren mozaïek',label:'Parijs arcade',tagline:'Verzamel het jaar',
  intro:'Een weekend in Parijs veranderde in een speurtocht door de stad. Maar er lijkt ook iets vreemds aan dit jaararchief te zijn…',
  main:{type:'collection',title:'Verzamelde mozaïeken',description:'Een verzameling uit alle hoeken van het jaararchief.',
   revealTitle:'Il est revenu, le temps des cerises',reveal:'Vorig jaar kwamen wij in Parijs een mozaïek van een kers tegen. Dit jaar kwamen Kers en Ad terug in Parijs erachter dat dit bij een Invaders-spel hoorde. Eenmaal teruggekeerd naar de Kers scanden wij de kersenmozaïek en verscheen de tekst “Il reviendra, le temps des cerises” oftewel, de tijd der kersen zal terugkeren. Dit full-circle moment stond in de sterren geschreven!',photos:[{src:'assets/photos/q4/kers-2025.jpg',caption:'Kers in Parijs — de eerste ontmoeting'},{src:'assets/photos/q4/kers-2026.jpg',caption:'De terugkeer van de Kers'}],reward:'De teruggekeerde Kers'},
